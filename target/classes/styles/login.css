@@ -1,0 +1,92 @@
+/* ===================== ROOT ===================== */
+.root {
+    -fx-font-family: "Arial";
+    -fx-background-color: white;
+}
+
+/* ===================== LEFT PANEL ===================== */
+.left-bg {
+    -fx-background-image: url('../images/left.png');
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+.title-bem {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.paragraph-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-line-spacing: 3px;
+}
+
+.copyright-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: rgba(255, 255, 255, 0.85);
+}
+
+/* ===================== RIGHT PANEL ===================== */
+.right-panel {
+    -fx-background-color: white;
+}
+
+.faca-seu-text {
+    -fx-font-size: 26px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #8c8c8c;
+}
+
+.login-title {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #141414;
+}
+
+/* Input fields styled to look like an underlined, borderless field */
+.input-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 6 2 8 2;
+    -fx-font-size: 16px;
+    -fx-text-fill: #1a1a1a;
+    -fx-border-color: transparent transparent #b3b3b3 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.input-field:focused {
+    -fx-border-color: transparent transparent #1E88F0 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.input-field .prompt-text {
+    -fx-fill: #b0b0b0;
+}
+
+/* subtle gradient shadow bar under the highlighted email field */
+.field-shadow {
+    -fx-background-color: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0.02));
+    -fx-pref-height: 3px;
+    -fx-max-height: 3px;
+}
+
+.entrar-button {
+    -fx-background-color: #101010;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+    -fx-padding: 14 0 14 0;
+}
+
+.entrar-button:hover {
+    -fx-background-color: #2b2b2b;
+}
+
+.entrar-button:pressed {
+    -fx-background-color: #000000;
+}
