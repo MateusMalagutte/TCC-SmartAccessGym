@@ -1,4 +1,4 @@
-package com.mycompany.smartaccessgym;
+package com.mycompany.smartaccessgym.View;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
