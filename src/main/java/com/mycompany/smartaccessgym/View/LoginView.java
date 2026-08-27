@@ -2,21 +2,21 @@ package com.mycompany.smartaccessgym.View;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import com.mycompany.smartaccessgym.Controller.LoginController;
+
 
 public class LoginView extends HBox {
 
     private TextField emailField;
     private PasswordField passwordField;
     private Button entrarButton;
+    public LoginController controller;
 
     public LoginView() {
         setFillHeight(true);
-
+        controller = new LoginController();
         StackPane leftPane = buildLeftPane();
         VBox rightPane = buildRightPane();
 
@@ -107,6 +107,30 @@ public class LoginView extends HBox {
         entrarButton = new Button("Entrar");
         entrarButton.getStyleClass().add("entrar-button");
         entrarButton.setMaxWidth(Double.MAX_VALUE);
+        entrarButton.setOnAction(event -> {
+           int sucesso = controller.realizarLogin(emailField.getText(),passwordField.getText());
+            if (sucesso == 1){
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("Erro");
+                alerta.setHeaderText("Login inválido");
+                alerta.setContentText("Erro na autenticação. Tente novamente");
+                alerta.showAndWait();
+            }
+           if (sucesso == 1){
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("Erro");
+                alerta.setHeaderText("Login inválido");
+                alerta.setContentText("Email precisa conter @.");
+                alerta.showAndWait();
+            }
+            if (sucesso == 0){
+                Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+                alerta.setTitle("Sucesso!");
+                alerta.setHeaderText("Logado com sucesso");
+                alerta.setContentText("Por enquanto é só isso :p");
+                alerta.showAndWait();
+            }
+        });
         VBox.setMargin(entrarButton, new Insets(60, 0, 0, 0));
 
         root.getChildren().addAll(headingBox, emailBox, passwordField, entrarButton);
