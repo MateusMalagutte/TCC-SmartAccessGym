@@ -17,7 +17,7 @@ public class DatabaseInitializer {
     }
 
     private static void criarTabelasSAG() {
-        // DEPOIS
+        
         String sqlUsuario = "CREATE TABLE IF NOT EXISTS Usuario ("
                 + "idUsuario INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "nome TEXT NOT NULL, "

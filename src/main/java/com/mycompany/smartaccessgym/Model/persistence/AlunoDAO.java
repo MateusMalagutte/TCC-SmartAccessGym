@@ -98,6 +98,51 @@ public class AlunoDAO {
 
         return false;
     }
+    
+    
+    public boolean existePorCpf(String cpf) {
+        String sql = "SELECT COUNT(*) FROM Aluno WHERE cpf = ?";
+
+        try (Connection conn = DatabaseInitializer.conectar(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, cpf);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+
+    public boolean cadastrar(Aluno aluno) {
+        String sql = "INSERT INTO Aluno (nome, telefone, email, endereco, cpf, dataNascimento, senha) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DatabaseInitializer.conectar(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, aluno.getNome());
+            stmt.setString(2, aluno.getTelefone());
+            stmt.setString(3, aluno.getEmail());
+            stmt.setString(4, aluno.getEndereco());
+            stmt.setString(5, aluno.getCpf());
+            stmt.setString(6, aluno.getDataNascimento());
+            stmt.setString(7, aluno.getSenha());
+
+            stmt.executeUpdate();
+            return true;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
     private Aluno montarAluno(ResultSet rs) throws SQLException {
         Aluno aluno = new Aluno();

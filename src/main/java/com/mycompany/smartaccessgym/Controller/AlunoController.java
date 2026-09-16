@@ -3,6 +3,7 @@
     import com.mycompany.smartaccessgym.Model.Aluno;
     import com.mycompany.smartaccessgym.Model.persistence.AlunoDAO;
     import java.util.List;
+    import at.favre.lib.crypto.bcrypt.BCrypt;
 
     public class AlunoController {
 
@@ -29,4 +30,39 @@
         public Aluno consultarAlunoPorId(int idAluno) {
             return alunoDAO.buscarPorId(idAluno);
         }
+        
+        
+// RF03 - Cadastra um novo aluno
+// Retorno: 0 = sucesso | 1 = campo obrigatório vazio | 2 = email inválido
+//          3 = email já cadastrado | 4 = cpf já cadastrado | 5 = erro ao salvar
+        public int cadastrarAluno(Aluno aluno) {
+            if (aluno.getNome() == null || aluno.getNome().trim().isEmpty()
+                    || aluno.getTelefone() == null || aluno.getTelefone().trim().isEmpty()
+                    || aluno.getEmail() == null || aluno.getEmail().trim().isEmpty()
+                    || aluno.getEndereco() == null || aluno.getEndereco().trim().isEmpty()
+                    || aluno.getCpf() == null || aluno.getCpf().trim().isEmpty()
+                    || aluno.getDataNascimento() == null || aluno.getDataNascimento().trim().isEmpty()
+                    || aluno.getSenha() == null || aluno.getSenha().trim().isEmpty()) {
+                return 1;
+            }
+
+            if (!aluno.getEmail().contains("@")) {
+                return 2;
+            }
+
+            if (alunoDAO.existePorEmail(aluno.getEmail())) {
+                return 3;
+            }
+
+            if (alunoDAO.existePorCpf(aluno.getCpf())) {
+                return 4;
+            }
+
+            String hashSenha = BCrypt.withDefaults().hashToString(12, aluno.getSenha().toCharArray());
+            aluno.setSenha(hashSenha);
+
+            boolean sucesso = alunoDAO.cadastrar(aluno);
+            return sucesso ? 0 : 5;
+        }
+        
     }
