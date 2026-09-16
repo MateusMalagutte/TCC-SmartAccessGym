@@ -5,11 +5,11 @@ import com.mycompany.smartaccessgym.Model.persistence.UsuarioDAO;
 public class LoginController {
 
     public int realizarLogin(String login, String senha){
-        private ConectorDao = new UsuarioDao();
+        UsuarioDAO conectorDAO = new UsuarioDAO();
         if (login.contains("@")==false) {
             return 1;
         }
-        if (ConectorDAO.autenticar(login,senha)==Null){
+        if (conectorDAO.autenticar(login,senha)==null){
             return 2;
         }
         return 0;

@@ -7,6 +7,8 @@ public class Usuario {
     private String email;
     private String telefone;
     private String endereco;
+    private String cpf;
+    private String dataNascimento;
     private String cargo;
     private String senha;
 
@@ -16,24 +18,29 @@ public class Usuario {
 
 
     public Usuario(String nome, String email, String telefone,
-                   String endereco, String cargo, String senha) {
+               String endereco, String cpf, String dataNascimento,
+               String cargo, String senha) {
         this.nome = nome;
         this.email = email;
         this.telefone = telefone;
         this.endereco = endereco;
+        this.cpf = cpf;
+        this.dataNascimento = dataNascimento;
         this.cargo = cargo;
         this.senha = senha;
     }
 
 
     public Usuario(int idUsuario, String nome, String email,
-                   String telefone, String endereco,
-                   String cargo, String senha) {
+               String telefone, String endereco, String cpf,
+               String dataNascimento, String cargo, String senha) {
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.email = email;
         this.telefone = telefone;
         this.endereco = endereco;
+        this.cpf = cpf;
+        this.dataNascimento = dataNascimento;
         this.cargo = cargo;
         this.senha = senha;
     }
@@ -78,6 +85,22 @@ public class Usuario {
         this.endereco = endereco;
     }
 
+    public String getCpf() {
+        return cpf;
+    }
+
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
+
+    public String getDataNascimento() {
+        return dataNascimento;
+    }
+
+    public void setDataNascimento(String dataNascimento) {
+        this.dataNascimento = dataNascimento;
+    }
+    
     public String getCargo() {
         return cargo;
     }

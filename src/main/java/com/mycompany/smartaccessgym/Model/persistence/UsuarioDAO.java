@@ -48,8 +48,8 @@ public class UsuarioDAO {
 
     private void cadastrarAdminPadrao() {
         String sqlConsulta = "SELECT COUNT(*) FROM Usuario WHERE email = ?";
-        String sqlInserir = "INSERT INTO Usuario (nome, email, telefone, endereco, cargo, senha) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+        String sqlInserir = "INSERT INTO Usuario (nome, email, telefone, endereco, cpf, dataNascimento, cargo, senha) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         String emailAdmin = "admin@admin.com";
 
@@ -66,12 +66,15 @@ public class UsuarioDAO {
 
                     String hashSenha = BCrypt.withDefaults().hashToString(12, "admin123".toCharArray());
 
+                    
                     stmtInserir.setString(1, "Administrador");
                     stmtInserir.setString(2, emailAdmin);
                     stmtInserir.setString(3, "0000000000");
                     stmtInserir.setString(4, "Sistema");
-                    stmtInserir.setString(5, "ADMIN");
-                    stmtInserir.setString(6, hashSenha);
+                    stmtInserir.setString(5, "000.000.000-00");
+                    stmtInserir.setString(6, "2000-01-01");
+                    stmtInserir.setString(7, "ADMIN");
+                    stmtInserir.setString(8, hashSenha);
 
                     stmtInserir.executeUpdate();
                 }
@@ -91,6 +94,8 @@ public class UsuarioDAO {
         usuario.setEmail(rs.getString("email"));
         usuario.setTelefone(rs.getString("telefone"));
         usuario.setEndereco(rs.getString("endereco"));
+        usuario.setCpf(rs.getString("cpf"));
+        usuario.setDataNascimento(rs.getString("dataNascimento"));
         usuario.setCargo(rs.getString("cargo"));
         usuario.setSenha(rs.getString("senha"));
 
