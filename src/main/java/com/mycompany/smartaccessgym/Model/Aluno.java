@@ -15,8 +15,7 @@ public class Aluno {
     }
 
     public Aluno(String nome, String telefone, String email,
-             String endereco, String cpf, String dataNascimento, String senha) {
-        this.idAluno = idAluno;
+            String endereco, String cpf, String dataNascimento, String senha) {
         this.nome = nome;
         this.telefone = telefone;
         this.email = email;
@@ -26,17 +25,17 @@ public class Aluno {
         this.senha = senha;
     }
 
-
-    public Aluno(int idAluno, String nome, String telefone,
-                 String email, String endereco, String senha) {
+    public Aluno(int idAluno, String nome, String telefone, String email,
+            String endereco, String cpf, String dataNascimento, String senha) {
         this.idAluno = idAluno;
         this.nome = nome;
         this.telefone = telefone;
         this.email = email;
         this.endereco = endereco;
+        this.cpf = cpf;
+        this.dataNascimento = dataNascimento;
         this.senha = senha;
     }
-
     public int getIdAluno() {
         return idAluno;
     }

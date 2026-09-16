@@ -65,4 +65,38 @@
             return sucesso ? 0 : 5;
         }
         
+        // RF04 - Edita os dados de um aluno já cadastrado
+// Retorno: 0 = sucesso | 1 = campo obrigatório vazio | 2 = email inválido
+//          3 = email já usado por outro aluno | 4 = cpf já usado por outro aluno
+//          5 = aluno não encontrado | 6 = erro ao salvar
+        public int editarAluno(Aluno aluno) {
+            if (aluno.getNome() == null || aluno.getNome().trim().isEmpty()
+                    || aluno.getTelefone() == null || aluno.getTelefone().trim().isEmpty()
+                    || aluno.getEmail() == null || aluno.getEmail().trim().isEmpty()
+                    || aluno.getEndereco() == null || aluno.getEndereco().trim().isEmpty()
+                    || aluno.getCpf() == null || aluno.getCpf().trim().isEmpty()
+                    || aluno.getDataNascimento() == null || aluno.getDataNascimento().trim().isEmpty()) {
+                return 1;
+            }
+
+            if (!aluno.getEmail().contains("@")) {
+                return 2;
+            }
+
+            if (alunoDAO.existePorEmailExcluindo(aluno.getEmail(), aluno.getIdAluno())) {
+                return 3;
+            }
+
+            if (alunoDAO.existePorCpfExcluindo(aluno.getCpf(), aluno.getIdAluno())) {
+                return 4;
+            }
+
+            if (alunoDAO.buscarPorId(aluno.getIdAluno()) == null) {
+                return 5;
+            }
+
+            boolean sucesso = alunoDAO.atualizar(aluno);
+            return sucesso ? 0 : 6;
+        }
+        
     }

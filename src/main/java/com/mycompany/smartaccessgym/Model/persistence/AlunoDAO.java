@@ -120,6 +120,74 @@ public class AlunoDAO {
         return false;
     }
 
+  
+// RF04 - Verifica se o email já pertence a outro aluno (ignora o próprio id, para edição)
+    public boolean existePorEmailExcluindo(String email, int idAluno) {
+        String sql = "SELECT COUNT(*) FROM Aluno WHERE email = ? AND idAluno != ?";
+
+        try (Connection conn = DatabaseInitializer.conectar(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, email);
+            stmt.setInt(2, idAluno);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+// RF04 - Verifica se o cpf já pertence a outro aluno (ignora o próprio id, para edição)
+    public boolean existePorCpfExcluindo(String cpf, int idAluno) {
+        String sql = "SELECT COUNT(*) FROM Aluno WHERE cpf = ? AND idAluno != ?";
+
+        try (Connection conn = DatabaseInitializer.conectar(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, cpf);
+            stmt.setInt(2, idAluno);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+// RF04 - Atualiza os dados de um aluno já existente (não mexe na senha)
+    public boolean atualizar(Aluno aluno) {
+        String sql = "UPDATE Aluno SET nome = ?, telefone = ?, email = ?, "
+                + "endereco = ?, cpf = ?, dataNascimento = ? WHERE idAluno = ?";
+
+        try (Connection conn = DatabaseInitializer.conectar(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, aluno.getNome());
+            stmt.setString(2, aluno.getTelefone());
+            stmt.setString(3, aluno.getEmail());
+            stmt.setString(4, aluno.getEndereco());
+            stmt.setString(5, aluno.getCpf());
+            stmt.setString(6, aluno.getDataNascimento());
+            stmt.setInt(7, aluno.getIdAluno());
+
+            int linhasAfetadas = stmt.executeUpdate();
+            return linhasAfetadas > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
     public boolean cadastrar(Aluno aluno) {
         String sql = "INSERT INTO Aluno (nome, telefone, email, endereco, cpf, dataNascimento, senha) "
