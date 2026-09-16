@@ -37,7 +37,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.4</version>
                 <configuration>
-                    <mainClass>com.mycompany.smartaccessgym.View.App</mainClass>
+                    <mainClass>com.mycompany.smartaccessgym.Main</mainClass>
                 </configuration>
                 <executions>
                     <execution>

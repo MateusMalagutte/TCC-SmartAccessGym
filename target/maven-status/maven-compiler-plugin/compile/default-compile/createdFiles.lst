@@ -1,0 +1,4 @@
+com\mycompany\smartaccessgym\View\SystemInfo.class
+com\mycompany\smartaccessgym\Model\persistence\DatabaseInitializer.class
+com\mycompany\smartaccessgym\Model\persistence\UsuarioDAO.class
+com\mycompany\smartaccessgym\Model\Usuario.class
