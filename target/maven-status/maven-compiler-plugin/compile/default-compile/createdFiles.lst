@@ -1,4 +1,10 @@
-com\mycompany\smartaccessgym\View\SystemInfo.class
-com\mycompany\smartaccessgym\Model\persistence\DatabaseInitializer.class
+com\mycompany\smartaccessgym\View\CadastroFormView.class
 com\mycompany\smartaccessgym\Model\persistence\UsuarioDAO.class
+com\mycompany\smartaccessgym\Model\Elements\UiEffects.class
+com\mycompany\smartaccessgym\View\CadastroView.class
+com\mycompany\smartaccessgym\Model\Elements\Icons.class
+com\mycompany\smartaccessgym\View\SystemInfo.class
+com\mycompany\smartaccessgym\Model\Elements\LabeledIconField.class
+com\mycompany\smartaccessgym\Model\Elements\Sidebar.class
+com\mycompany\smartaccessgym\Model\persistence\DatabaseInitializer.class
 com\mycompany\smartaccessgym\Model\Usuario.class
