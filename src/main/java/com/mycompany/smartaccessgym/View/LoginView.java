@@ -1,11 +1,13 @@
 package com.mycompany.smartaccessgym.View;
 
+import com.mycompany.smartaccessgym.Main;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import com.mycompany.smartaccessgym.Controller.LoginController;
-
+import com.mycompany.smartaccessgym.View.CadastroView;
 
 public class LoginView extends HBox {
 
@@ -124,11 +126,9 @@ public class LoginView extends HBox {
                 alerta.showAndWait();
             }
             if (sucesso == 0){
-                Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
-                alerta.setTitle("Sucesso!");
-                alerta.setHeaderText("Logado com sucesso");
-                alerta.setContentText("Por enquanto é só isso :p");
-                alerta.showAndWait();
+                Main telaPrincipal = new Main();
+                telaPrincipal.mostrarTelaCadastro();
+
             }
         });
         VBox.setMargin(entrarButton, new Insets(60, 0, 0, 0));
