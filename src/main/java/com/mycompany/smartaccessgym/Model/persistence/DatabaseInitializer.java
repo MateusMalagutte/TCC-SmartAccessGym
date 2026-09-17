@@ -17,12 +17,15 @@ public class DatabaseInitializer {
     }
 
     private static void criarTabelasSAG() {
+        
         String sqlUsuario = "CREATE TABLE IF NOT EXISTS Usuario ("
                 + "idUsuario INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "nome TEXT NOT NULL, "
                 + "email TEXT NOT NULL UNIQUE, "
                 + "telefone TEXT NOT NULL, "
                 + "endereco TEXT NOT NULL, "
+                + "cpf TEXT NOT NULL UNIQUE, "
+                + "dataNascimento TEXT NOT NULL, "
                 + "cargo TEXT NOT NULL, "
                 + "senha TEXT NOT NULL);";
 
@@ -32,6 +35,8 @@ public class DatabaseInitializer {
                 + "telefone TEXT NOT NULL, "
                 + "email TEXT NOT NULL UNIQUE, "
                 + "endereco TEXT NOT NULL, "
+                + "cpf TEXT NOT NULL UNIQUE, "
+                + "dataNascimento TEXT NOT NULL, "
                 + "senha TEXT NOT NULL);";
 
         String sqlPlano = "CREATE TABLE IF NOT EXISTS Plano ("
