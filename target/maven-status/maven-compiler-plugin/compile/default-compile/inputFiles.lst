@@ -1,8 +1,14 @@
 C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Model\Usuario.java
-C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\View\SystemInfo.java
+C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Model\Elements\Icons.java
+C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Model\Elements\UiEffects.java
+C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Model\Elements\LabeledIconField.java
 C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\View\LoginView.java
 C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Model\persistence\DatabaseInitializer.java
 C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Controller\LoginController.java
 C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Main.java
 C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\module-info.java
+C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\View\CadastroView.java
+C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\View\SystemInfo.java
+C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Model\Elements\Sidebar.java
+C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\View\CadastroFormView.java
 C:\Users\mateu\OneDrive\Documentos\GitHub\TCC---Smart-Access-Gym-SAG-\src\main\java\com\mycompany\smartaccessgym\Model\persistence\UsuarioDAO.java
