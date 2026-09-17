@@ -14,7 +14,7 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 public class UsuarioDAO {
 
     public UsuarioDAO() {
-        cadastrarAdminPadrao();
+
     }
 
     // Método responsável pela autenticação no login
@@ -46,7 +46,7 @@ public class UsuarioDAO {
     }
 
 
-    private void cadastrarAdminPadrao() {
+    public void cadastrarAdminPadrao() {
         String sqlConsulta = "SELECT COUNT(*) FROM Usuario WHERE email = ?";
         String sqlInserir = "INSERT INTO Usuario (nome, email, telefone, endereco, cpf, dataNascimento, cargo, senha) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";

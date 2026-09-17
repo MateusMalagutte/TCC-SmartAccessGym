@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import com.mycompany.smartaccessgym.Model.persistence.UsuarioDAO;
 
 /**
  *
@@ -14,6 +15,8 @@ public class DatabaseInitializer {
 
     public static void inicializar() {
         criarTabelasSAG();
+        UsuarioDAO Usu = new UsuarioDAO();
+        Usu.cadastrarAdminPadrao();
     }
 
     private static void criarTabelasSAG() {
