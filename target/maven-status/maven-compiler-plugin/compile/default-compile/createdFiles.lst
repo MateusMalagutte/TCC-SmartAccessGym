@@ -1,9 +1,13 @@
 com\mycompany\smartaccessgym\View\CadastroFormView.class
 com\mycompany\smartaccessgym\Model\persistence\AlunoDAO.class
+com\mycompany\smartaccessgym\View\LoginView.class
 com\mycompany\smartaccessgym\Model\Elements\UiEffects.class
+com\mycompany\smartaccessgym\Main.class
 com\mycompany\smartaccessgym\Controller\AlunoController.class
 com\mycompany\smartaccessgym\Model\Elements\LabeledIconField.class
+module-info.class
 com\mycompany\smartaccessgym\Model\persistence\DatabaseInitializer.class
+com\mycompany\smartaccessgym\Controller\LoginController.class
 com\mycompany\smartaccessgym\Model\persistence\UsuarioDAO.class
 com\mycompany\smartaccessgym\View\CadastroView.class
 com\mycompany\smartaccessgym\Model\Elements\Icons.class

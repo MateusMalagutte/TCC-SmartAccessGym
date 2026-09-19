@@ -185,6 +185,10 @@
     -fx-text-fill: #23262b;
 }
 
+.field-input .prompt-text {
+    -fx-fill: #9aa3ab;
+}
+
 .confirm-button {
     -fx-background-color: #3ddc3d;
     -fx-text-fill: #0a2a0a;

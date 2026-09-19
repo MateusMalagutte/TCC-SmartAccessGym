@@ -36,12 +36,12 @@ public class CadastroFormView extends BorderPane {
         getStyleClass().add("form-card");
         setPadding(new Insets(44));
 
-        nomeField = new LabeledIconField("Nome Completo", "Jeferson Juliano dos Santos", Icons.PERSON);
-        dataNascimentoField = new LabeledIconField("Data de nascimento", "21/07/2008", Icons.CALENDAR);
-        enderecoField = new LabeledIconField("Endereço", "Florestal, CEDAF", Icons.PIN, true);
-        cpfField = new LabeledIconField("CPF", "111.222.333.45", Icons.ID_CARD);
-        telefoneField = new LabeledIconField("Telefone", "(31)4002.8922", Icons.PHONE);
-        emailField = new LabeledIconField("Email", "Jeferson.juliano@ufv.br", Icons.EMAIL);
+        nomeField = new LabeledIconField("Nome Completo", "Digite o nome completo", Icons.PERSON);
+        dataNascimentoField = new LabeledIconField("Data de nascimento", "dd/mm/aaaa", Icons.CALENDAR);
+        enderecoField = new LabeledIconField("Endereço", "Digite o endereço", Icons.PIN);
+        cpfField = new LabeledIconField("CPF", "000.000.000-00", Icons.ID_CARD);
+        telefoneField = new LabeledIconField("Telefone", "(00) 00000-0000", Icons.PHONE);
+        emailField = new LabeledIconField("Email", "email@exemplo.com", Icons.EMAIL);
 
         GridPane grid = new GridPane();
         grid.setHgap(60);
