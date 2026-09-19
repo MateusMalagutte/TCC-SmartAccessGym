@@ -14,32 +14,53 @@ import javafx.scene.layout.VBox;
  * A labeled input field styled as a rounded, bordered box with a small
  * leading icon - matches the "Nome Completo / Data de nascimento / ..."
  * fields in the cadastro screen.
+ *
+ * The box highlights itself in white while its TextField has keyboard
+ * focus, and returns to the normal light-gray look otherwise - only the
+ * field currently being edited is highlighted.
  */
 public class LabeledIconField extends VBox {
 
     private final TextField textField = new TextField();
+    private final HBox box = new HBox(12);
 
-    public LabeledIconField(String labelText, String value, String iconPath) {
-        this(labelText, value, iconPath, false);
-    }
-
-    public LabeledIconField(String labelText, String value, String iconPath, boolean highlighted) {
+    /**
+     * @param labelText the field's title, e.g. "Nome Completo"
+     * @param placeholder hint text shown when the field is empty (NOT a real value)
+     * @param iconPath one of the Icons.* path constants
+     */
+    public LabeledIconField(String labelText, String placeholder, String iconPath) {
         setSpacing(8);
 
         Label label = new Label(labelText);
         label.getStyleClass().add("field-label");
 
-        textField.setText(value);
+        textField.setPromptText(placeholder);
         textField.getStyleClass().add("field-input");
         HBox.setHgrow(textField, Priority.ALWAYS);
 
         StackPane iconBox = new StackPane(Icons.of(iconPath, 18, "#6b7280"));
         iconBox.setPrefSize(20, 20);
 
-        HBox box = new HBox(12, iconBox, textField);
+        box.getChildren().addAll(iconBox, textField);
         box.setAlignment(Pos.CENTER_LEFT);
         box.setPadding(new Insets(10, 14, 10, 14));
-        box.getStyleClass().add(highlighted ? "field-box-highlighted" : "field-box");
+        box.getStyleClass().add("field-box");
+
+        // Only the field currently being edited gets the white highlight.
+        textField.focusedProperty().addListener((obs, wasFocused, isFocused) -> {
+            if (isFocused) {
+                box.getStyleClass().remove("field-box");
+                if (!box.getStyleClass().contains("field-box-highlighted")) {
+                    box.getStyleClass().add("field-box-highlighted");
+                }
+            } else {
+                box.getStyleClass().remove("field-box-highlighted");
+                if (!box.getStyleClass().contains("field-box")) {
+                    box.getStyleClass().add("field-box");
+                }
+            }
+        });
 
         getChildren().addAll(label, box);
     }
