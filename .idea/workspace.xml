@@ -6,19 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="387a83eb-af60-46f2-87da-3a64f1726ff4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Controller/LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Model/persistence/DatabaseInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Model/persistence/DatabaseInitializer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Model/persistence/UsuarioDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Model/persistence/UsuarioDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/View/CadastroView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/View/CadastroView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/View/LoginView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/View/LoginView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/Controller/LoginController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/Controller/LoginController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/View/CadastroView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/View/CadastroView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/View/LoginView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/View/LoginView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/module-info.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/module-info.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Model/Elements/LabeledIconField.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/Model/Elements/LabeledIconField.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/View/CadastroFormView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/mycompany/smartaccessgym/View/CadastroFormView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/Model/Elements/LabeledIconField.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/Model/Elements/LabeledIconField.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/View/CadastroFormView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/mycompany/smartaccessgym/View/CadastroFormView.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,7 +52,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "develop",
+    "git-widget-placeholder": "feature/CadastroController",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/mateu/OneDrive/Documentos/GitHub/TCC---Smart-Access-Gym-SAG-/src/main/resources/Icons",
     "nodejs_package_manager_path": "npm"

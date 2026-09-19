@@ -1,10 +1,14 @@
 package com.mycompany.smartaccessgym.View;
 
+import com.mycompany.smartaccessgym.Controller.AlunoController;
 import com.mycompany.smartaccessgym.Model.Elements.LabeledIconField;
 import com.mycompany.smartaccessgym.Model.Elements.Icons;
 import com.mycompany.smartaccessgym.Model.Elements.UiEffects;
+import com.mycompany.smartaccessgym.Model.persistence.AlunoDAO;
+import com.mycompany.smartaccessgym.Model.Aluno;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
@@ -62,6 +66,68 @@ public class CadastroFormView extends BorderPane {
         confirmarButton.getStyleClass().add("confirm-button");
         confirmarButton.setContentDisplay(javafx.scene.control.ContentDisplay.LEFT);
         confirmarButton.setGraphicTextGap(10);
+        confirmarButton.setOnAction(e ->{
+            AlunoController controladorCadastro = new AlunoController();
+            Aluno aluno = new Aluno(nomeField.getValue(), telefoneField.getValue(), emailField.getValue(), enderecoField.getValue(), cpfField.getValue(), dataNascimentoField.getValue(), "pacoca");
+            int sucesso = controladorCadastro.cadastrarAluno(aluno);
+
+            if(sucesso == 0){
+                nomeField.setText("");
+                telefoneField.setText("");
+                emailField.setText("");
+                enderecoField.setText("");
+                cpfField.setText("");
+                dataNascimentoField.setText("");
+                Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+                alerta.setTitle("Sucesso!");
+                alerta.setHeaderText("Aluno Cadastrado com sucesso");
+                alerta.setContentText("Dados Salvos no sistema");
+                alerta.showAndWait();
+            }
+
+            if(sucesso == 1){
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("ERRO");
+                alerta.setHeaderText("Campo obrigatorio vazio");
+                alerta.setContentText("Preencha todos os campos");
+                alerta.showAndWait();
+            }
+
+            if(sucesso == 2){
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("ERRO");
+                alerta.setHeaderText("Email Inválido");
+                alerta.setContentText("Insira um Email válido");
+                alerta.showAndWait();
+            }
+
+            if(sucesso == 3){
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("ERRO");
+                alerta.setHeaderText("Email já cadastrado");
+                alerta.setContentText("Email já cadastrado no sistema - Insira um Email diferente");
+                alerta.showAndWait();
+            }
+
+            if(sucesso == 4){
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("ERRO");
+                alerta.setHeaderText("CPF já cadastrado");
+                alerta.setContentText("");
+                alerta.showAndWait();
+            }
+
+            if(sucesso == 5){
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("ERRO");
+                alerta.setHeaderText("Erro ao salvar");
+                alerta.setContentText("Tente novamente ou contate o administrador do sistema");
+                alerta.showAndWait();
+            }
+
+
+
+        });
         UiEffects.bindPressed(confirmarButton, "confirm-button-pressed");
 
         HBox bottomBar = new HBox(confirmarButton);
