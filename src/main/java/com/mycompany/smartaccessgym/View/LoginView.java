@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import com.mycompany.smartaccessgym.Controller.LoginController;
+import com.mycompany.smartaccessgym.Model.Usuario;
 import com.mycompany.smartaccessgym.View.CadastroView;
 
 public class LoginView extends HBox {
@@ -110,25 +111,17 @@ public class LoginView extends HBox {
         entrarButton.getStyleClass().add("entrar-button");
         entrarButton.setMaxWidth(Double.MAX_VALUE);
         entrarButton.setOnAction(event -> {
-           int sucesso = controller.realizarLogin(emailField.getText(),passwordField.getText());
-            if (sucesso == 1){
+           Usuario sucesso = controller.realizarLogin(emailField.getText(),passwordField.getText());
+            if (sucesso == null){
                 Alert alerta = new Alert(Alert.AlertType.ERROR);
                 alerta.setTitle("Erro");
                 alerta.setHeaderText("Login inválido");
                 alerta.setContentText("Erro na autenticação. Tente novamente");
                 alerta.showAndWait();
             }
-           if (sucesso == 1){
-                Alert alerta = new Alert(Alert.AlertType.ERROR);
-                alerta.setTitle("Erro");
-                alerta.setHeaderText("Login inválido");
-                alerta.setContentText("Email precisa conter @.");
-                alerta.showAndWait();
-            }
-            if (sucesso == 0){
+            if (sucesso != null){
                 Main telaPrincipal = new Main();
-                telaPrincipal.mostrarTelaCadastro();
-
+                telaPrincipal.mostrarTelaCadastro(sucesso);
             }
         });
         VBox.setMargin(entrarButton, new Insets(60, 0, 0, 0));

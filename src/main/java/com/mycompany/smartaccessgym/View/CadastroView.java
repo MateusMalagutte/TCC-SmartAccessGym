@@ -6,6 +6,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import com.mycompany.smartaccessgym.Model.Elements.Sidebar;
 import com.mycompany.smartaccessgym.View.CadastroFormView;
+import com.mycompany.smartaccessgym.Model.Usuario;
 
 /**
  * Full "Cadastrar" screen: sidebar on the left + registration form card
@@ -16,12 +17,12 @@ public class CadastroView extends HBox {
     private final Sidebar sidebar;
     private final CadastroFormView cadastroForm;
 
-    public CadastroView() {
+    public CadastroView(Usuario usuario) {
         getStyleClass().add("dashboard-bg");
 
         sidebar = new Sidebar();
-        sidebar.setUserName("Nome");
-        sidebar.setUserRole("Cargo");
+        sidebar.setUserName(usuario.getNome());
+        sidebar.setUserRole(usuario.getCargo());
         // TODO: when the database layer is ready, replace the placeholders above with
         // sidebar.setUserName(user.getNome());
         // sidebar.setUserRole(user.getCargo());

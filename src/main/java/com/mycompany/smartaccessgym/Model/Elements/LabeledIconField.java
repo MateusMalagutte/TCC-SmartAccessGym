@@ -51,4 +51,7 @@ public class LabeledIconField extends VBox {
     public String getValue() {
         return textField.getText();
     }
+    public void setText(String text){
+        textField.setText(text);
+    }
 }

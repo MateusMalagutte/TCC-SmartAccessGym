@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import com.mycompany.smartaccessgym.Model.persistence.UsuarioDAO;
 
 /**
  *
@@ -14,15 +15,20 @@ public class DatabaseInitializer {
 
     public static void inicializar() {
         criarTabelasSAG();
+        UsuarioDAO Usu = new UsuarioDAO();
+        Usu.cadastrarAdminPadrao();
     }
 
     private static void criarTabelasSAG() {
+        
         String sqlUsuario = "CREATE TABLE IF NOT EXISTS Usuario ("
                 + "idUsuario INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "nome TEXT NOT NULL, "
                 + "email TEXT NOT NULL UNIQUE, "
                 + "telefone TEXT NOT NULL, "
                 + "endereco TEXT NOT NULL, "
+                + "cpf TEXT NOT NULL UNIQUE, "
+                + "dataNascimento TEXT NOT NULL, "
                 + "cargo TEXT NOT NULL, "
                 + "senha TEXT NOT NULL);";
 
@@ -32,6 +38,8 @@ public class DatabaseInitializer {
                 + "telefone TEXT NOT NULL, "
                 + "email TEXT NOT NULL UNIQUE, "
                 + "endereco TEXT NOT NULL, "
+                + "cpf TEXT NOT NULL UNIQUE, "
+                + "dataNascimento TEXT NOT NULL, "
                 + "senha TEXT NOT NULL);";
 
         String sqlPlano = "CREATE TABLE IF NOT EXISTS Plano ("
