@@ -109,6 +109,13 @@ public class Usuario {
         this.cargo = cargo;
     }
 
+    public static final String CARGO_ADMIN = "ADMIN";
+    public static final String CARGO_RECEPCIONISTA = "RECEPCIONISTA";
+
+    public boolean isAdmin() {
+        return CARGO_ADMIN.equalsIgnoreCase(cargo);
+    }
+
     public String getSenha() {
         return senha;
     }

@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -21,7 +22,7 @@ import javafx.scene.layout.VBox;
  */
 public class LabeledIconField extends VBox {
 
-    private final TextField textField = new TextField();
+    private final TextField textField;
     private final HBox box = new HBox(12);
 
     /**
@@ -30,6 +31,14 @@ public class LabeledIconField extends VBox {
      * @param iconPath one of the Icons.* path constants
      */
     public LabeledIconField(String labelText, String placeholder, String iconPath) {
+        this(labelText, placeholder, iconPath, false);
+    }
+
+    /**
+     * @param senha when true the input is a PasswordField (characters are masked)
+     */
+    public LabeledIconField(String labelText, String placeholder, String iconPath, boolean senha) {
+        textField = senha ? new PasswordField() : new TextField();
         setSpacing(8);
 
         Label label = new Label(labelText);
