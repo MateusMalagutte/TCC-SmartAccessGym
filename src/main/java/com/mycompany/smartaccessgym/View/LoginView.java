@@ -121,7 +121,7 @@ public class LoginView extends HBox {
             }
             if (sucesso != null){
                 Main telaPrincipal = new Main();
-                telaPrincipal.mostrarTelaCadastro(sucesso);
+                telaPrincipal.mostrarTelaDashboard(sucesso);
             }
         });
         VBox.setMargin(entrarButton, new Insets(60, 0, 0, 0));
