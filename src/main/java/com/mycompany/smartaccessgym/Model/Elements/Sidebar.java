@@ -1,5 +1,7 @@
 package com.mycompany.smartaccessgym.Model.Elements;
 
+import com.mycompany.smartaccessgym.Model.Usuario;
+import java.util.function.Consumer;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -31,11 +33,17 @@ public class Sidebar extends VBox {
     public static final String CADASTRAR = "CADASTRAR";
     public static final String MATRICULAR = "MATRICULAR";
     public static final String PAGAMENTOS = "PAGAMENTOS";
+    // Itens exclusivos do administrador
+    public static final String PLANOS = "PLANOS";
+    public static final String FUNCIONARIOS = "FUNCIONARIOS";
+    public static final String RELATORIOS = "RELATORIOS";
 
     private final StackPane avatarHolder = new StackPane();
     private final Label nameLabel = new Label("Nome");
     private final Label roleLabel = new Label("Cargo");
     private final VBox menuBox = new VBox(6);
+    private Consumer<String> onNavigate;
+    private boolean itensAdminAdicionados = false;
 
     public Sidebar() {
         getStyleClass().add("sidebar");
@@ -104,6 +112,15 @@ public class Sidebar extends VBox {
 
     public void setUserRole(String role) {
         roleLabel.setText(role);
+        // Administrador ganha Planos, Funcionários e Relatórios no menu
+        if (Usuario.CARGO_ADMIN.equalsIgnoreCase(role) && !itensAdminAdicionados) {
+            itensAdminAdicionados = true;
+            menuBox.getChildren().addAll(
+                    navItem(PLANOS, "PLANOS", Icons.of(Icons.BADGE, 22, "#ffffff")),
+                    navItem(FUNCIONARIOS, "FUNCIONÁRIOS", Icons.of(Icons.GROUP, 22, "#ffffff")),
+                    navItem(RELATORIOS, "RELATÓRIOS", Icons.of(Icons.BAR_CHART, 22, "#ffffff"))
+            );
+        }
     }
 
     // ===================== MENU =====================
@@ -111,12 +128,12 @@ public class Sidebar extends VBox {
         menuBox.setPadding(new Insets(10, 14, 20, 14));
 
         menuBox.getChildren().addAll(
-                navItem(DASHBOARD, "/icons/dashboard.png"),
-                navItem(ALUNOS, "/icons/alunos.png"),
-                navItem(ACESSO, "/icons/acesso.png"),
-                navItem(CADASTRAR, "/icons/cadastrar.png"),
-                navItem(MATRICULAR, "/icons/matricular.png"),
-                navItem(PAGAMENTOS, "/icons/pagamentos.png")
+                navItem(DASHBOARD, "/Icons/dashboard.png"),
+                navItem(ALUNOS, "/Icons/alunos.png"),
+                navItem(ACESSO, "/Icons/acesso.png"),
+                navItem(CADASTRAR, "/Icons/cadastrar.png"),
+                navItem(MATRICULAR, "/Icons/matricular.png"),
+                navItem(PAGAMENTOS, "/Icons/pagamentos.png")
         );
 
         VBox wrapper = new VBox(menuBox);
@@ -125,19 +142,28 @@ public class Sidebar extends VBox {
     }
 
     private HBox navItem(String label, String iconResourcePath) {
-        HBox item = new HBox(16);
-        item.setAlignment(Pos.CENTER_LEFT);
-        item.setPadding(new Insets(14, 20, 14, 20));
-        item.getStyleClass().add("nav-item");
-        item.setId("nav-" + label);
-
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(iconResourcePath)));
         icon.setFitWidth(22);
         icon.setFitHeight(22);
         icon.setPreserveRatio(true);
         icon.setSmooth(true);
+        return navItem(label, label, icon);
+    }
 
-        Label text = new Label(label);
+    /** @param id identificador (constantes acima); @param texto o que aparece no menu */
+    private HBox navItem(String id, String texto, javafx.scene.Node icon) {
+        HBox item = new HBox(16);
+        item.setAlignment(Pos.CENTER_LEFT);
+        item.setPadding(new Insets(14, 20, 14, 20));
+        item.getStyleClass().add("nav-item");
+        item.setId("nav-" + id);
+        item.setOnMouseClicked(e -> {
+            if (onNavigate != null) {
+                onNavigate.accept(id);
+            }
+        });
+
+        Label text = new Label(texto);
         text.getStyleClass().add("nav-item-text");
 
         StackPane iconBox = new StackPane(icon);
@@ -145,6 +171,11 @@ public class Sidebar extends VBox {
 
         item.getChildren().addAll(iconBox, text);
         return item;
+    }
+
+    /** Called with one of the constants above (DASHBOARD, ACESSO, ...) when a menu item is clicked. */
+    public void setOnNavigate(Consumer<String> onNavigate) {
+        this.onNavigate = onNavigate;
     }
 
     /** Highlights the given item (one of the constants above) as the active page. */
