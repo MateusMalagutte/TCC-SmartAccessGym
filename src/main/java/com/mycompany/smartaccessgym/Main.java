@@ -17,6 +17,8 @@ import com.mycompany.smartaccessgym.View.PlanosView;
 import com.mycompany.smartaccessgym.View.MatricularView;
 import com.mycompany.smartaccessgym.View.PagamentosView;
 import com.mycompany.smartaccessgym.View.AcessoView;
+import com.mycompany.smartaccessgym.View.FuncionariosView;
+
 
 public class Main extends Application {
 
@@ -61,6 +63,11 @@ public class Main extends Application {
     public static void navegar(String item, Usuario usuario) {
         Main main = new Main();
         switch (item) {
+            case Sidebar.FUNCIONARIOS:
+                if (exigirAdmin(usuario)) {
+                    trocarTela(new FuncionariosView(usuario), "SmartAcessGym - Funcionários");
+                }
+                break;
             case Sidebar.ACESSO:
                 main.mostrarTelaAcesso(usuario);
                 break;
