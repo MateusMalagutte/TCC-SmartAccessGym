@@ -2,7 +2,13 @@
 
     import com.mycompany.smartaccessgym.Model.Aluno;
     import com.mycompany.smartaccessgym.Model.persistence.AlunoDAO;
+    import java.security.SecureRandom;
+    import java.time.LocalDate;
+    import java.time.format.DateTimeFormatter;
+    import java.time.format.DateTimeParseException;
+    import java.time.format.ResolverStyle;
     import java.util.List;
+    import java.util.Set;
     import at.favre.lib.crypto.bcrypt.BCrypt;
 
     public class AlunoController {
@@ -99,4 +105,117 @@
             return sucesso ? 0 : 6;
         }
         
+    
+        // ===================== TELA "ALUNOS" =====================
+        // Códigos de retorno de salvarAluno / excluirAluno
+        public static final int SUCESSO = 0;
+        public static final int CAMPO_VAZIO = 1;
+        public static final int EMAIL_INVALIDO = 2;
+        public static final int EMAIL_DUPLICADO = 3;
+        public static final int CPF_DUPLICADO = 4;
+        public static final int ERRO = 5;
+        public static final int CPF_INVALIDO = 6;
+        public static final int DATA_INVALIDA = 7;
+        public static final int NAO_ENCONTRADO = 8;
+        public static final int COM_MATRICULA = 9;
+
+        private static final DateTimeFormatter BR = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
+
+        // Ids dos alunos com matrícula ativa (indicador na listagem)
+        public Set<Integer> alunosComMatriculaAtiva() {
+            return alunoDAO.idsComMatriculaAtiva();
+        }
+
+        // Cadastra (idAluno == 0) ou atualiza um aluno. A data de nascimento vem como dd/MM/aaaa
+        // (como digitada) e é gravada em ISO. Alunos novos recebem uma senha aleatória (só existe por
+        // exigência da tabela; o aluno entra pela catraca, não pelo sistema).
+        // Retorno: 0 sucesso | 1 campo vazio | 2 email inválido | 3 email já cadastrado | 4 cpf já cadastrado
+        //          5 erro ao salvar | 6 cpf inválido | 7 data inválida | 8 aluno não encontrado
+        public int salvarAluno(Aluno aluno) {
+            if (vazio(aluno.getNome()) || vazio(aluno.getTelefone()) || vazio(aluno.getEmail())
+                    || vazio(aluno.getEndereco()) || vazio(aluno.getCpf()) || vazio(aluno.getDataNascimento())) {
+                return CAMPO_VAZIO;
+            }
+
+            String email = aluno.getEmail().trim();
+            if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+                return EMAIL_INVALIDO;
+            }
+
+            String digitos = aluno.getCpf().replaceAll("\\D", "");
+            if (digitos.length() != 11) {
+                return CPF_INVALIDO;
+            }
+
+            LocalDate nascimento;
+            try {
+                nascimento = LocalDate.parse(aluno.getDataNascimento().trim(), BR);
+            } catch (DateTimeParseException e) {
+                return DATA_INVALIDA;
+            }
+            if (nascimento.isAfter(LocalDate.now())) {
+                return DATA_INVALIDA;
+            }
+
+            aluno.setNome(aluno.getNome().trim());
+            aluno.setEmail(email);
+            aluno.setTelefone(aluno.getTelefone().trim());
+            aluno.setEndereco(aluno.getEndereco().trim());
+            aluno.setCpf(digitos.substring(0, 3) + "." + digitos.substring(3, 6) + "."
+                    + digitos.substring(6, 9) + "-" + digitos.substring(9));
+            aluno.setDataNascimento(nascimento.toString());
+
+            boolean novo = aluno.getIdAluno() == 0;
+            if (!novo && alunoDAO.buscarPorId(aluno.getIdAluno()) == null) {
+                return NAO_ENCONTRADO;
+            }
+            if (alunoDAO.existePorEmailExcluindo(aluno.getEmail(), aluno.getIdAluno())) {
+                return EMAIL_DUPLICADO;
+            }
+            if (alunoDAO.existePorCpfExcluindo(aluno.getCpf(), aluno.getIdAluno())) {
+                return CPF_DUPLICADO;
+            }
+
+            if (novo) {
+                aluno.setSenha(BCrypt.withDefaults().hashToString(12, senhaAleatoria().toCharArray()));
+                return alunoDAO.cadastrar(aluno) ? SUCESSO : ERRO;
+            }
+            return alunoDAO.atualizar(aluno) ? SUCESSO : ERRO;
+        }
+
+        // Retorno: 0 sucesso | 5 erro | 8 não encontrado | 9 aluno tem matrículas (não pode excluir)
+        public int excluirAluno(int idAluno) {
+            if (alunoDAO.buscarPorId(idAluno) == null) {
+                return NAO_ENCONTRADO;
+            }
+            if (alunoDAO.contarMatriculas(idAluno) > 0) {
+                return COM_MATRICULA;
+            }
+            return alunoDAO.excluir(idAluno) ? SUCESSO : ERRO;
+        }
+
+        /** ISO (yyyy-MM-dd) -> dd/MM/aaaa; devolve o texto original se já estiver em outro formato. */
+        public static String paraDataBr(String data) {
+            try {
+                return LocalDate.parse(data).format(BR);
+            } catch (DateTimeParseException | NullPointerException e) {
+                return data == null ? "" : data;
+            }
+        }
+
+        private String senhaAleatoria() {
+            String alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+            SecureRandom r = new SecureRandom();
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < 12; i++) {
+                sb.append(alfabeto.charAt(r.nextInt(alfabeto.length())));
+            }
+            return sb.toString();
+        }
+
+        private boolean vazio(String s) {
+            return s == null || s.trim().isEmpty();
+        }
+
     }
