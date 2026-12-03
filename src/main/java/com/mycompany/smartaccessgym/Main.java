@@ -13,6 +13,11 @@ import javafx.stage.Stage;
 import com.mycompany.smartaccessgym.View.AlunosView;
 import com.mycompany.smartaccessgym.View.DashboardView;
 import com.mycompany.smartaccessgym.View.RelatoriosView;
+import com.mycompany.smartaccessgym.View.PlanosView;
+import com.mycompany.smartaccessgym.View.MatricularView;
+import com.mycompany.smartaccessgym.View.PagamentosView;
+import com.mycompany.smartaccessgym.View.AcessoView;
+import com.mycompany.smartaccessgym.View.FuncionariosView;
 
 
 public class Main extends Application {
@@ -51,11 +56,32 @@ public class Main extends Application {
     public void mostrarTelaDashboard(Usuario usuario) {
         trocarTela(new DashboardView(usuario), "SmartAcessGym - Dashboard");
     }
-
+    public void mostrarTelaAcesso(Usuario usuario) {
+        trocarTela(new AcessoView(usuario), "SmartAcessGym - Acesso");
+    }
     /** Navegação do menu lateral. Telas ainda não criadas avisam o usuário. */
     public static void navegar(String item, Usuario usuario) {
         Main main = new Main();
         switch (item) {
+            case Sidebar.FUNCIONARIOS:
+                if (exigirAdmin(usuario)) {
+                    trocarTela(new FuncionariosView(usuario), "SmartAcessGym - Funcionários");
+                }
+                break;
+            case Sidebar.ACESSO:
+                main.mostrarTelaAcesso(usuario);
+                break;
+            case Sidebar.PAGAMENTOS:
+                trocarTela(new PagamentosView(usuario), "SmartAcessGym - Pagamentos");
+                break;
+            case Sidebar.MATRICULAR:
+                trocarTela(new MatricularView(usuario), "SmartAcessGym - Matricular");
+                break;
+             case Sidebar.PLANOS:
+                if (exigirAdmin(usuario)) {
+                    trocarTela(new PlanosView(usuario), "SmartAcessGym - Planos");
+                }
+                break;
             case Sidebar.RELATORIOS:
                 if (exigirAdmin(usuario)) {
                     trocarTela(new RelatoriosView(usuario), "SmartAcessGym - Relatórios");
