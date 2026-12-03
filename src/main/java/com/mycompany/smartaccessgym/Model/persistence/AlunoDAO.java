@@ -212,6 +212,51 @@ public class AlunoDAO {
         }
     }
 
+    // Alunos - Remove o aluno (só deve ser chamado se ele não tiver matrículas)
+    public boolean excluir(int idAluno) {
+        String sql = "DELETE FROM Aluno WHERE idAluno = ?";
+
+        try (Connection conn = DatabaseInitializer.conectar(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, idAluno);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Alunos - Quantas matrículas (de qualquer status) o aluno possui
+    public int contarMatriculas(int idAluno) {
+        String sql = "SELECT COUNT(*) FROM Matricula WHERE idAluno = ?";
+
+        try (Connection conn = DatabaseInitializer.conectar(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, idAluno);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return 0;
+        }
+    }
+
+    // Alunos - Ids de todos os alunos que têm matrícula ativa (para o indicador da listagem)
+    public java.util.Set<Integer> idsComMatriculaAtiva() {
+        java.util.Set<Integer> ids = new java.util.HashSet<>();
+        String sql = "SELECT DISTINCT idAluno FROM Matricula WHERE status = 'ATIVA'";
+
+        try (Connection conn = DatabaseInitializer.conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                ids.add(rs.getInt(1));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return ids;
+    }
+
     private Aluno montarAluno(ResultSet rs) throws SQLException {
         Aluno aluno = new Aluno();
 
