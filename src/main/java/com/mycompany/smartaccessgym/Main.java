@@ -18,7 +18,6 @@ import com.mycompany.smartaccessgym.View.MatricularView;
 import com.mycompany.smartaccessgym.View.PagamentosView;
 import com.mycompany.smartaccessgym.View.AcessoView;
 
-
 public class Main extends Application {
 
     private static Stage stagePrincipal;
