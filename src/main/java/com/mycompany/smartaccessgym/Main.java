@@ -1,23 +1,26 @@
 package com.mycompany.smartaccessgym;
 
-import com.mycompany.smartaccessgym.View.CadastroView;
-import com.mycompany.smartaccessgym.View.LoginView;
+import com.mycompany.smartaccessgym.Model.Elements.Sidebar;
 import com.mycompany.smartaccessgym.Model.Usuario;
 import com.mycompany.smartaccessgym.Model.persistence.DatabaseInitializer;
+import com.mycompany.smartaccessgym.View.CadastroView;
+import com.mycompany.smartaccessgym.View.LoginView;
 import javafx.application.Application;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 public class Main extends Application {
 
-        private static Stage stagePrincipal;
+    private static Stage stagePrincipal;
+    private static Scene scene;
 
     @Override
     public void start(Stage primaryStage) {
         DatabaseInitializer.inicializar();
         stagePrincipal = primaryStage;
-        LoginView loginView = new LoginView();
-        Scene scene = new Scene(loginView, 1100, 700);
+        scene = new Scene(new LoginView(), 1100, 700);
         scene.getStylesheets().add(
                 getClass().getResource("/styles/login.css").toExternalForm()
         );
@@ -29,18 +32,30 @@ public class Main extends Application {
         stagePrincipal.show();
     }
 
-    public void mostrarTelaCadastro(Usuario usuario){
-        CadastroView cadatroview  = new CadastroView(usuario);
-        Scene scene = new Scene(cadatroview, 1100, 700);
-        scene.getStylesheets().add(
-                getClass().getResource("/styles/login.css").toExternalForm()
-        );
-        stagePrincipal.setTitle("SmartAcessGym - Cadastro");
-        stagePrincipal.setScene(scene);
-        stagePrincipal.setMinWidth(900);
-        stagePrincipal.setMinHeight(600);
-        stagePrincipal.show();
+    /** Troca o conteúdo da janela mantendo o tamanho atual. */
+    private static void trocarTela(Parent raiz, String titulo) {
+        scene.setRoot(raiz);
+        stagePrincipal.setTitle(titulo);
+    }
 
+    public void mostrarTelaCadastro(Usuario usuario) {
+        trocarTela(new CadastroView(usuario), "SmartAcessGym - Cadastro");
+    }
+
+    /** Navegação do menu lateral. Telas ainda não criadas avisam o usuário. */
+    public static void navegar(String item, Usuario usuario) {
+        Main main = new Main();
+        switch (item) {
+            case Sidebar.CADASTRAR:
+                main.mostrarTelaCadastro(usuario);
+                break;
+            default:
+                Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+                alerta.setTitle("Em desenvolvimento");
+                alerta.setHeaderText(item);
+                alerta.setContentText("Esta tela ainda não foi implementada.");
+                alerta.showAndWait();
+        }
     }
 
     public static void main(String[] args) {

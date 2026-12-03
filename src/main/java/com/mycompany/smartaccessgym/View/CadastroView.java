@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import com.mycompany.smartaccessgym.Main;
 import com.mycompany.smartaccessgym.Model.Elements.Sidebar;
 import com.mycompany.smartaccessgym.View.CadastroFormView;
 import com.mycompany.smartaccessgym.Model.Usuario;
@@ -28,6 +29,7 @@ public class CadastroView extends HBox {
         // sidebar.setUserRole(user.getCargo());
         // sidebar.setAvatarImage(user.getFotoPerfil());
         sidebar.setActiveItem(Sidebar.CADASTRAR);
+        sidebar.setOnNavigate(item -> Main.navegar(item, usuario));
 
         cadastroForm = new CadastroFormView();
 
