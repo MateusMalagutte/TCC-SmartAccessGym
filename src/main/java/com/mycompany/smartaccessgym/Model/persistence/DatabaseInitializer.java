@@ -30,7 +30,8 @@ public class DatabaseInitializer {
                 + "cpf TEXT NOT NULL UNIQUE, "
                 + "dataNascimento TEXT NOT NULL, "
                 + "cargo TEXT NOT NULL, "
-                + "senha TEXT NOT NULL);";
+                + "senha TEXT NOT NULL, "
+                + "ativo INTEGER NOT NULL DEFAULT 1);";
 
         String sqlAluno = "CREATE TABLE IF NOT EXISTS Aluno ("
                 + "idAluno INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -44,6 +45,7 @@ public class DatabaseInitializer {
 
         String sqlPlano = "CREATE TABLE IF NOT EXISTS Plano ("
                 + "idPlano INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nome TEXT NOT NULL DEFAULT '', "
                 + "valor REAL NOT NULL, "
                 + "descricao TEXT NOT NULL, "
                 + "frequencia INTEGER NOT NULL);";
@@ -77,12 +79,39 @@ public class DatabaseInitializer {
                 + "FOREIGN KEY (idMatricula) REFERENCES Matricula (idMatricula));";
 
 
+        String sqlLiberacaoCatraca = "CREATE TABLE IF NOT EXISTS LiberacaoCatraca ("
+                + "idLiberacao INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "idUsuario INTEGER NOT NULL, "
+                + "dataHora TEXT NOT NULL, "
+                + "FOREIGN KEY (idUsuario) REFERENCES Usuario (idUsuario));";
+
         executar(sqlUsuario);
         executar(sqlAluno);
         executar(sqlPlano);
         executar(sqlMatricula);
         executar(sqlPagamento);
         executar(sqlRegistroFrequencia);
+        executar(sqlLiberacaoCatraca);
+
+        // Bancos criados por versões anteriores não têm estas colunas
+        adicionarColunaSeNaoExiste("Usuario", "ativo", "INTEGER NOT NULL DEFAULT 1");
+        adicionarColunaSeNaoExiste("Plano", "nome", "TEXT NOT NULL DEFAULT ''");
+    }
+
+    private static void adicionarColunaSeNaoExiste(String tabela, String coluna, String definicao) {
+        try (Connection conn = conectar();
+             PreparedStatement stmt = conn.prepareStatement("PRAGMA table_info(" + tabela + ")");
+             java.sql.ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                if (coluna.equalsIgnoreCase(rs.getString("name"))) {
+                    return;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return;
+        }
+        executar("ALTER TABLE " + tabela + " ADD COLUMN " + coluna + " " + definicao);
     }
 
     private static void executar(String sql) {
